@@ -225,3 +225,7 @@ body[data-theme="gooti"] .shop-head h1{font-family:"UnifrakturCook",var(--serif)
   .hero-art{grid-template-columns:repeat(3,1fr);gap:8px}
   .hero .cta .btn{flex:1 1 auto;justify-content:center}
 }
+
+.contact{display:flex;flex-wrap:wrap;gap:10px}
+.contact .btn{flex:1 1 auto;justify-content:center;text-align:center}
+@media (max-width:720px){.contact .btn{flex:1 1 100%}}

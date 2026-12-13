@@ -13,15 +13,15 @@
       cats_title: "Veel tooteid", cats_sub: "Kõik tooted ostad Yagast, nagu ikka.",
       featured_title: "Valik tooteid", featured_all: "Kõik tooted →",
       custom_eyebrow: "Oma mudel", custom_title: "Sul on oma 3D-mudel? Prindime selle sulle.",
-      custom_lead: "Saada meile oma mudel e-postiga ja anname teada hinna ja valmimisaja.",
-      step1: "Saada fail", step1d: "STL või 3MF e-postiga, lisa soovitud suurus, värv ja kogus.",
+      custom_lead: "Saada meile oma mudel ja anname teada hinna ja valmimisaja.",
+      step1: "Saada fail", step1d: "STL või 3MF, lisa soovitud suurus, värv ja kogus.",
       step2: "Saad pakkumise", step2d: "Vastame hinna ja valmimisajaga.",
       step3: "Prindime ja saadame", step3d: "Valmis töö läheb pakiautomaati või saad ise järele tulla.",
       custom_box: "Mida meile saata",
       custom_li1: "Mudel (STL / 3MF) või link, kust selle leiab",
       custom_li2: "Soovitud suurus ja värv",
       custom_li3: "Mitu tükki vaja on",
-      custom_btn: "Kirjuta meile", custom_btn_yaga: "Kirjuta Yagas",
+      contact_pick: "Võta meiega ühendust:", contact_call: "Helista", contact_mail: "E-post", custom_btn: "Kirjuta meile", custom_btn_yaga: "Kirjuta Yagas",
       info1: "Tellimuse alusel print spetsiaalselt Sulle", info1d: "Enamik esemeid prinditakse pärast tellimist. Soovi korral saad valida enda toote toonid meie värvide valikust, andes enda eelistusest teada meile kirjutades.",
       info2: "Osta Yagast", info2d: "Iga toode viib otse Yaga kuulutusele. Maksa pangalingi või kaardiga.",
       info3: "Ostutellimus kodulehelt", info3d: "Kirjuta meile, saadame arve ilma Yaga vahendustasuta.",
@@ -46,15 +46,15 @@
       cats_title: "More products", cats_sub: "You buy everything on Yaga, as usual.",
       featured_title: "Selected products", featured_all: "All products →",
       custom_eyebrow: "Your model", custom_title: "Got your own 3D model? We'll print it.",
-      custom_lead: "Send us your model by e-mail and we'll reply with a price and a lead time.",
-      step1: "Send the file", step1d: "STL or 3MF by e-mail, with the size, colour and quantity you want.",
+      custom_lead: "Send us your model and we'll reply with a price and a lead time.",
+      step1: "Send the file", step1d: "STL or 3MF, with the size, colour and quantity you want.",
       step2: "Get a quote", step2d: "We reply with the price and lead time.",
       step3: "We print and ship", step3d: "Finished work goes to a parcel locker, or you can pick it up.",
       custom_box: "What to send us",
       custom_li1: "The model (STL / 3MF) or a link to it",
       custom_li2: "Size and colour",
       custom_li3: "How many pieces",
-      custom_btn: "E-mail us", custom_btn_yaga: "Message us on Yaga",
+      contact_pick: "Contact us:", contact_call: "Call", contact_mail: "E-mail", custom_btn: "E-mail us", custom_btn_yaga: "Message us on Yaga",
       info1: "Made to order", info1d: "Most items are printed to order. If you like, you can pick shades from our colour selection by messaging us.",
       info2: "Buy on Yaga", info2d: "Every product links straight to its Yaga listing. Pay by bank link or card.",
       info3: "Direct order from our site", info3d: "Write to us and we'll send an invoice without Yaga's commission.",
@@ -154,8 +154,21 @@
           return '<a class="ph" href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="' + esc(p.title) + '"><img src="' + esc(img(p.imgs[0], 600)) + '" alt="' + esc(p.title) + '" loading="eager" decoding="async"></a>';
         }).join("");
       }
-      var cb = document.getElementById("contact-btn");
-      if (cb) { cb.href = mail("3D-print: oma mudel", "Tere! Mul on mudel, mida sooviksin printida.\n\nMudel (fail/link):\nSuurus:\nVärv:\nKogus:\n"); cb.textContent = contactLabel(); if (!S.email) { cb.target = "_blank"; cb.rel = "noopener"; } }
+      var ct = document.getElementById("contact");
+      if (ct) {
+        var digits = (S.phone || "").replace(/\D/g, "");
+        var hello = "Tere! Mul on 3D-prindi küsimus.";
+        var links = [];
+        if (digits) links.push(["primary", "https://wa.me/" + digits + "?text=" + encodeURIComponent(hello), "WhatsApp", true]);
+        if (S.messenger) links.push(["ghost", S.messenger, "Messenger", true]);
+        if (S.facebook) links.push(["ghost", S.facebook, "Facebook", true]);
+        if (S.phone) links.push(["ghost", "tel:" + S.phone.replace(/\s/g, ""), t("contact_call") + " " + S.phone, false]);
+        if (S.email) links.push(["ghost", mail("3D-print: oma mudel", "Tere! Mul on mudel, mida sooviksin printida.\n\nMudel (fail/link):\nSuurus:\nVärv:\nKogus:\n"), t("contact_mail") + ": " + S.email, false]);
+        if (!links.length) links.push(["primary", S.yagaShop, "Yaga", true]);
+        ct.innerHTML = links.map(function (l) {
+          return '<a class="btn ' + l[0] + '" href="' + esc(l[1]) + '"' + (l[3] ? ' target="_blank" rel="noopener"' : "") + ">" + esc(l[2]) + "</a>";
+        }).join("");
+      }
       var inv = document.getElementById("invoice-link");
       if (inv) { inv.href = mail("Arve soov", "Tere! Soovin otse arvet.\n"); inv.setAttribute("aria-label", t("ask")); }
     }
