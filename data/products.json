@@ -1,7 +1,7 @@
 {
  "shop": "https://www.yaga.ee/aikuprint",
  "featured": {
-  "seened": "l5oop9leuao",
+  "seened": "l87gjnk7mog",
   "gooti": "5d5cv6cm2k8",
   "lohed": "i9360apqgig",
   "loomad": "05afe9tp0ng",
@@ -9,6 +9,18 @@
   "muu": "0c2kudb8k4o"
  },
  "products": [
+  {
+   "id": "l87gjnk7mog",
+   "title": "Hubane 3D-prinditud LED-öölamp „Kärbseseen“ (USB)",
+   "price": 25,
+   "cat": "seened",
+   "type": "valgus",
+   "imgs": [
+    "https://images.yaga.ee/l87gjnk7mog/90d730.jpeg",
+    "https://images.yaga.ee/l87gjnk7mog/aacca0.jpeg"
+   ],
+   "url": "https://www.yaga.ee/aikuprint/toode/l87gjnk7mog"
+  },
   {
    "id": "0nfl7678ed8",
    "title": "Unikaalne ja pilkupüüdev 3D-prinditud figuur",

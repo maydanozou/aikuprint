@@ -22,18 +22,19 @@
       custom_li2: "Soovitud suurus ja värv",
       custom_li3: "Mitu tükki vaja on",
       custom_btn: "Kirjuta meile", custom_btn_yaga: "Kirjuta Yagas",
-      info1: "Tehtud tellimusel", info1d: "Enamik esemeid prinditakse pärast tellimist. Anna ostul või sõnumis teada, millises värvis soovid.",
+      info1: "Tellimuse alusel print spetsiaalselt Sulle", info1d: "Enamik esemeid prinditakse pärast tellimist. Soovi korral saad valida enda toote toonid meie värvide valikust, andes enda eelistusest teada meile kirjutades.",
       info2: "Osta Yagast", info2d: "Iga toode viib otse Yaga kuulutusele. Maksa pangalingi või kaardiga.",
-      info3: "Soovid otse arvet?", info3d: "Kirjuta meile, saadame arve ilma Yaga vahendustasuta.",
+      info3: "Ostutellimus kodulehelt", info3d: "Kirjuta meile, saadame arve ilma Yaga vahendustasuta.",
       shop_title: "Kõik tooted", shop_sub: "Vali kategooria või otsi nime järgi.",
       search_ph: "Otsi…", sort_def: "Soovitatud", sort_asc: "Hind: odavamad enne", sort_desc: "Hind: kallimad enne",
       shown: "tk", all: "Kõik", all_types: "Kõik tüübid",
       none: "Midagi ei leitud. Proovi teist otsingut.",
+      load_err: "Tooteid ei õnnestunud laadida. Värskenda lehte või vaata meie Yaga poodi.",
       buy: "Osta Yagas", ask: "Küsi arvet",
       c_seened: "Seened", c_gooti: "Gooti", c_lohed: "Draakonid", c_loomad: "Loomad", c_kingitused: "Kingitused", c_muu: "Praktilised ja muu",
       t_riiulid: "Riiulid", t_raamatutoed: "Raamatutoed", t_hoidikud: "Hoidikud ja nagid", t_valgus: "Valgus ja küünlad", t_dekoor: "Dekoor",
       foot_yaga: "Meie Yaga pood", foot_app: "Kodumasinad: AikuHome",
-      mush_title: "Seenemets", mush_sub: "Kärbseseened, mürklid ja teised metsakostid riiulil, lambina ja uksenupuna.", mush_all: "Kõik seened →",
+      mush_title: "Seenemets", mush_sub: "Kärbseseened, mürklid ja teised metsakostidest inspireeritud riiulid, lambid, nagid ja uksenupud.", mush_all: "Kõik seened →",
       goth_title: "Gooti Katedraal", goth_sub: "Teravkaared, pealuud ja varjud. Riiulid, raamatutoed ja skulptuurid pimedaks tuppa.", goth_all: "Kõik gooti tooted →",
     },
     en: {
@@ -61,6 +62,7 @@
       search_ph: "Search…", sort_def: "Featured", sort_asc: "Price: low to high", sort_desc: "Price: high to low",
       shown: "items", all: "All", all_types: "All types",
       none: "Nothing found. Try another search.",
+      load_err: "Could not load products. Refresh the page or visit our Yaga shop.",
       buy: "Buy on Yaga", ask: "Ask for invoice",
       c_seened: "Mushrooms", c_gooti: "Gothic", c_lohed: "Dragons", c_loomad: "Animals", c_kingitused: "Gifts", c_muu: "Practical and more",
       t_riiulid: "Shelves", t_raamatutoed: "Bookends", t_hoidikud: "Holders and hooks", t_valgus: "Lights and candles", t_dekoor: "Decor",
@@ -100,7 +102,7 @@
   /* ---------- helpers ---------- */
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function price(p) { return (Math.round(p * 100) % 100 === 0 ? String(Math.round(p)) : p.toFixed(2).replace(/0$/, "")) + " €"; }
-  function img(u, s) { return u + "?s=" + (s || 600); }
+  function img(u, s) { return u + (u.indexOf("?") > -1 ? "&" : "?") + "s=" + (s || 600); }
   function mail(subject, body) {
     if (!S.email) return S.yagaShop;
     return "mailto:" + S.email + "?subject=" + encodeURIComponent(subject) + (body ? "&body=" + encodeURIComponent(body) : "");
@@ -186,7 +188,7 @@
       sync();
     }
     function inType(p) { return !st.type || p.type === st.type; }
-    function matchQ(p) { return !st.q || (p.title + " " + t("c_" + p.cat)).toLowerCase().indexOf(st.q.toLowerCase()) > -1; }
+    function matchQ(p) { return !st.q || (p.title + " " + t("c_" + p.cat) + " " + t("t_" + p.type)).toLowerCase().indexOf(st.q.toLowerCase()) > -1; }
 
     chips.addEventListener("click", function (e) { var b = e.target.closest("[data-cat]"); if (!b) return; st.cat = b.getAttribute("data-cat"); render(); });
     tchips.addEventListener("click", function (e) { var b = e.target.closest("[data-type]"); if (!b) return; st.type = b.getAttribute("data-type"); render(); });
@@ -208,8 +210,11 @@
     var page = document.body.getAttribute("data-page");
     if (!page) return;
     load().then(function (d) { (page === "home" ? home : shop)(d); }).catch(function () {
-      var l = document.getElementById("list") || document.getElementById("featured");
-      if (l) l.innerHTML = '<div class="empty" style="grid-column:1/-1">⚠</div>';
+      var msg = '<div class="empty" style="grid-column:1/-1">' + esc(t("load_err")) + "</div>";
+      ["list", "featured", "mush", "goth", "cats"].forEach(function (id) {
+        var l = document.getElementById(id);
+        if (l) l.innerHTML = msg;
+      });
     });
   });
 })();

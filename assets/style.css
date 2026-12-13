@@ -200,3 +200,19 @@ body[data-theme="gooti"] .shop-head h1{font-family:"UnifrakturCook",var(--serif)
 }
 .duo .price{white-space:nowrap}
 .duo .prod .ask{display:none}
+
+/* mobile polish: shorter duo blocks, no overflow, readable cards */
+.duo .half h2,.duo .half h3{overflow-wrap:anywhere}
+@media (max-width:720px){
+  .duo .grid .prod:nth-child(n+5){display:none}
+  .duo .half{padding:40px 0 44px}
+  .duo .half .in{padding:0 14px}
+  .duo .theme-mush .label{padding:14px 18px 16px}
+  .duo .theme-mush .label h2{font-size:clamp(1.9rem,9vw,2.4rem)}
+  .duo .theme-goth .goth-title{font-size:clamp(2.4rem,13vw,3.2rem)}
+  .duo .theme-goth .head p{font-size:1.1rem}
+  .duo .prod .row{flex-wrap:wrap}
+  .duo .prod .btn.sm{padding:8px 12px;font-size:.82rem}
+  .duo .band-cta{margin-top:22px}
+  .duo .band-cta .btn{min-height:44px}
+}
