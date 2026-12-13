@@ -6,6 +6,7 @@
 <title>AikuPrint – 3D-prinditud seened, gooti dekoor ja palju muud</title>
 <meta name="description" content="3D-prinditud riiulid, lambid, raamatutoed ja skulptuurid: kärbseseened, gooti stiil, draakonid. Osta Yagast või saada oma mudel printimiseks.">
 <meta property="og:title" content="AikuPrint">
+<meta property="og:image" content="https://images.yaga.ee/l87gjnk7mog/90d730.jpeg">
 <meta property="og:description" content="3D-prinditud seened, gooti dekoor ja palju muud. Tehtud tellimusel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,27 +30,42 @@
 </header>
 
 <main>
-  <section class="duo" aria-label="Seened ja Gooti">
-    <div class="half theme-mush" id="seened">
-      <div class="in">
-        <div class="label">
-          <h2 data-i18n="c_seened">Seened</h2>
-          <p data-i18n="mush_sub">Kärbseseened, mürklid ja teised metsakostidest inspireeritud riiulid, lambid, nagid ja uksenupud.</p>
+  <section class="hero" aria-label="AikuPrint">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow" data-i18n="hero_eyebrow">AikuPrint</div>
+        <h1 data-i18n="hero_title">3D-prinditud kodudekoor</h1>
+        <p class="lead" data-i18n="hero_lead">Tellimuse alusel print ja värvivalik.</p>
+        <div class="cta">
+          <a class="btn primary" href="#seened" data-i18n="c_seened">Seened</a>
+          <a class="btn gold" href="#gooti" data-i18n="c_gooti">Gooti</a>
+          <a class="btn ghost" href="tooted.html" data-i18n="hero_all">Kõik tooted</a>
         </div>
-        <div class="grid" id="mush"></div>
-        <div class="band-cta"><a class="btn ghost" href="tooted.html?cat=seened" data-i18n="mush_all">Kõik seened →</a></div>
       </div>
+      <div class="hero-art" id="hero-art"></div>
     </div>
-    <div class="half theme-goth" id="gooti">
-      <div class="in">
-        <div class="head">
-          <h2 class="goth-title" data-i18n="c_gooti">Gooti</h2>
-          <div class="orn" aria-hidden="true">✠ ✠ ✠</div>
-          <p data-i18n="goth_sub">Teravkaared, pealuud ja varjud. Riiulid, raamatutoed ja skulptuurid pimedaks tuppa.</p>
-        </div>
-        <div class="grid" id="goth"></div>
-        <div class="band-cta"><a class="btn ghost" href="tooted.html?cat=gooti" data-i18n="goth_all">Kõik gooti tooted →</a></div>
+  </section>
+
+  <section class="band theme-mush" id="seened" aria-label="Seened">
+    <div class="wrap">
+      <div class="label">
+        <h2 data-i18n="c_seened">Seened</h2>
+        <p data-i18n="mush_sub">Kärbseseened, mürklid ja teised metsakostidest inspireeritud riiulid, lambid, nagid ja uksenupud.</p>
       </div>
+      <div class="grid" id="mush"></div>
+      <div class="band-cta"><a class="btn ghost" href="tooted.html?cat=seened" data-i18n="mush_all">Kõik seened →</a></div>
+    </div>
+  </section>
+
+  <section class="band theme-goth" id="gooti" aria-label="Gooti">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="goth-title" data-i18n="c_gooti">Gooti</h2>
+        <div class="orn" aria-hidden="true">✠ ✠ ✠</div>
+        <p data-i18n="goth_sub">Teravkaared, pealuud ja varjud. Riiulid, raamatutoed ja skulptuurid pimedaks tuppa.</p>
+      </div>
+      <div class="grid" id="goth"></div>
+      <div class="band-cta"><a class="btn ghost" href="tooted.html?cat=gooti" data-i18n="goth_all">Kõik gooti tooted →</a></div>
     </div>
   </section>
 
@@ -95,7 +111,7 @@
       <div class="info">
         <div class="i"><h3 data-i18n="info1">Tellimuse alusel print spetsiaalselt Sulle</h3><p data-i18n="info1d">Enamik esemeid prinditakse pärast tellimist. Soovi korral saad valida enda toote toonid meie värvide valikust, andes enda eelistusest teada meile kirjutades.</p></div>
         <div class="i"><h3 data-i18n="info2">Osta Yagast</h3><p data-i18n="info2d">Iga toode viib otse Yaga kuulutusele. Maksa pangalingi või kaardiga.</p></div>
-        <div class="i"><h3 data-i18n="info3">Ostutellimus kodulehelt</h3><p><span data-i18n="info3d">Kirjuta meile, saadame arve ilma Yaga vahendustasuta.</span> <a id="invoice-link" href="#" target="_blank" rel="noopener">→</a></p></div>
+        <div class="i"><h3 data-i18n="info3">Ostutellimus kodulehelt</h3><p><span data-i18n="info3d">Kirjuta meile, saadame arve ilma Yaga vahendustasuta.</span> <a id="invoice-link" href="#" aria-label="Küsi arvet">→</a></p></div>
       </div>
     </div>
   </section>

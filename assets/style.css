@@ -44,8 +44,8 @@ nav a:hover,nav a.on{color:var(--text);background:var(--card)}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
 .hero p.lead{font-size:1.15rem;color:var(--muted);max-width:34em;margin:20px 0 30px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
-.hero-art{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.hero-art .ph{aspect-ratio:1/1;border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.hero-art{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.hero-art .ph{display:block;aspect-ratio:3/4;border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .hero-art .ph:nth-child(2){transform:translateY(26px)}
 .hero-art .ph:nth-child(3){transform:translateY(-10px)}
 .hero-art img{width:100%;height:100%;object-fit:cover}
@@ -163,18 +163,6 @@ footer a{color:var(--text)}
 .theme-goth .btn.ghost{border-color:var(--gold);color:var(--gold)}
 .band-cta{text-align:center;margin-top:30px}
 
-/* split landing: Seened | Gooti */
-.duo{display:grid;grid-template-columns:1fr 1fr;padding:0;border:0}
-.duo .half{padding:56px 0 64px}
-.duo .half .in{max-width:680px;margin:0 auto;padding:0 28px}
-.duo .grid{grid-template-columns:repeat(2,1fr);gap:16px}
-.duo .theme-mush .label{display:block;text-align:center;margin-bottom:30px}
-.duo .theme-goth .head{margin-bottom:30px}
-.duo .theme-goth{border-left:3px solid var(--gold)}
-.duo .theme-mush::before{top:0}
-.duo .theme-mush::after{bottom:0}
-@media (max-width:900px){.duo{grid-template-columns:1fr}.duo .half .in{margin:0 auto!important}.duo .theme-goth{border-left:0;border-top:3px solid var(--gold)}}
-
 /* themed shop headers */
 body[data-theme="seened"] .shop-head{background:#c8362b;background-image:radial-gradient(circle at 22px 24px,#fff8ee 0 11px,transparent 12px),radial-gradient(circle at 92px 70px,#fff8ee 0 7px,transparent 8px),radial-gradient(circle at 150px 22px,#fff8ee 0 14px,transparent 15px);background-size:210px 120px;max-width:none;padding-bottom:34px;padding-inline:max(20px,calc((100% - var(--max))/2 + 20px))}
 body[data-theme="seened"] .shop-head h1{display:inline-block;background:#fff8ee;color:#b32a20;border-radius:14px;padding:6px 20px 10px}
@@ -198,21 +186,42 @@ body[data-theme="gooti"] .shop-head h1{font-family:"UnifrakturCook",var(--serif)
   .prod .bd{padding:11px 11px 13px}
   .price{font-size:1.3rem}
 }
-.duo .price{white-space:nowrap}
-.duo .prod .ask{display:none}
 
-/* mobile polish: shorter duo blocks, no overflow, readable cards */
-.duo .half h2,.duo .half h3{overflow-wrap:anywhere}
+/* ---- landing flow: hero + full-width themed bands ---- */
+.btn.gold{border-color:var(--gold);color:var(--gold);background:transparent}
+.btn.gold:hover{background:var(--gold);color:#1a1210}
+.hero h1{margin:10px 0 0}
+.hero-art .ph img{transition:transform .6s ease}
+.hero-art .ph:hover img{transform:scale(1.05)}
+.band{padding:68px 0 72px;border:0}
+.band .wrap{max-width:var(--max)}
+.band .grid{grid-template-columns:repeat(4,1fr);gap:18px}
+.band .label{display:block;width:fit-content;margin-bottom:30px}
+.band .prod .ask{display:none}
+.band .price{white-space:nowrap}
+.band h2,.band h3{overflow-wrap:anywhere}
+.theme-goth{border-block:1px solid #2a1c1e}
+.prod{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.prod .im img{transition:opacity .45s ease,transform .6s ease}
+.prod:hover .im img:first-child{transform:scale(1.03)}
+.prod .row{flex-wrap:wrap}
+.prod .btn.sm{white-space:nowrap}
+@media (max-width:980px){
+  .hero-art{max-width:520px}
+}
 @media (max-width:720px){
-  .duo .grid .prod:nth-child(n+5){display:none}
-  .duo .half{padding:40px 0 44px}
-  .duo .half .in{padding:0 14px}
-  .duo .theme-mush .label{padding:14px 18px 16px}
-  .duo .theme-mush .label h2{font-size:clamp(1.9rem,9vw,2.4rem)}
-  .duo .theme-goth .goth-title{font-size:clamp(2.4rem,13vw,3.2rem)}
-  .duo .theme-goth .head p{font-size:1.1rem}
-  .duo .prod .row{flex-wrap:wrap}
-  .duo .prod .btn.sm{padding:8px 12px;font-size:.82rem}
-  .duo .band-cta{margin-top:22px}
-  .duo .band-cta .btn{min-height:44px}
+  .hero-art .ph:nth-child(2),.hero-art .ph:nth-child(3){transform:none}
+  .band .label{width:100%}
+  .band{padding:46px 0 52px}
+  .band .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .band .label{padding:14px 18px 16px;margin-bottom:22px}
+  .band .label h2{font-size:clamp(1.9rem,9vw,2.4rem)}
+  .theme-goth .goth-title{font-size:clamp(2.4rem,13vw,3.2rem)}
+  .theme-goth .head p{font-size:1.1rem}
+  .band .prod .row{gap:6px}
+  .band .prod .btn.sm{padding:8px 12px;font-size:.82rem}
+  .band .band-cta{margin-top:22px}
+  .band .band-cta .btn{min-height:44px}
+  .hero-art{grid-template-columns:repeat(3,1fr);gap:8px}
+  .hero .cta .btn{flex:1 1 auto;justify-content:center}
 }

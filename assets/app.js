@@ -6,9 +6,9 @@
   var T = {
     et: {
       nav_shop: "Tooted", nav_custom: "Oma mudel", nav_info: "Info",
-      hero_eyebrow: "3D-prinditud kodudekoor",
-      hero_title: "Seened, gooti stiil ja natuke jaburat",
-      hero_lead: "Käsitsi viimistletud 3D-prinditud riiulid, lambid, raamatutoed ja skulptuurid. Enamik tehakse tellimusel, värvi saad valida.",
+      hero_eyebrow: "Käsitsi viimistletud 3D-print",
+      hero_title: "3D-prinditud kodudekoor",
+      hero_lead: "Tellimuse alusel print ja värvivalik. Osta Yagast või küsi arvet.", hero_all: "Kõik tooted",
       hero_cta1: "Vaata tooteid", hero_cta2: "Saada oma mudel",
       cats_title: "Veel tooteid", cats_sub: "Kõik tooted ostad Yagast, nagu ikka.",
       featured_title: "Valik tooteid", featured_all: "Kõik tooted →",
@@ -39,9 +39,9 @@
     },
     en: {
       nav_shop: "Shop", nav_custom: "Your model", nav_info: "Info",
-      hero_eyebrow: "3D-printed home decor",
-      hero_title: "Mushrooms, gothic style and a bit of the absurd",
-      hero_lead: "3D-printed shelves, lamps, bookends and sculptures. Most are made to order and you can pick the colour.",
+      hero_eyebrow: "Custom 3D printing",
+      hero_title: "3D-printed home decor",
+      hero_lead: "Printed to order, with your choice of colours. Buy on Yaga or request an invoice.", hero_all: "All products",
       hero_cta1: "Browse products", hero_cta2: "Send your model",
       cats_title: "More products", cats_sub: "You buy everything on Yaga, as usual.",
       featured_title: "Selected products", featured_all: "All products →",
@@ -55,9 +55,9 @@
       custom_li2: "Size and colour",
       custom_li3: "How many pieces",
       custom_btn: "E-mail us", custom_btn_yaga: "Message us on Yaga",
-      info1: "Made to order", info1d: "Most items are printed after you order. Tell us the colour you want when you buy or in a message.",
+      info1: "Made to order", info1d: "Most items are printed to order. If you like, you can pick shades from our colour selection by messaging us.",
       info2: "Buy on Yaga", info2d: "Every product links straight to its Yaga listing. Pay by bank link or card.",
-      info3: "Want an invoice?", info3d: "Write to us and we'll invoice you directly, without Yaga's commission.",
+      info3: "Direct order from our site", info3d: "Write to us and we'll send an invoice without Yaga's commission.",
       shop_title: "All products", shop_sub: "Pick a category or search by name.",
       search_ph: "Search…", sort_def: "Featured", sort_asc: "Price: low to high", sort_desc: "Price: high to low",
       shown: "items", all: "All", all_types: "All types",
@@ -67,7 +67,7 @@
       c_seened: "Mushrooms", c_gooti: "Gothic", c_lohed: "Dragons", c_loomad: "Animals", c_kingitused: "Gifts", c_muu: "Practical and more",
       t_riiulid: "Shelves", t_raamatutoed: "Bookends", t_hoidikud: "Holders and hooks", t_valgus: "Lights and candles", t_dekoor: "Decor",
       foot_yaga: "Our Yaga shop", foot_app: "Home appliances: AikuHome",
-      mush_title: "Mushroom Forest", mush_sub: "Fly agarics, morels and other forest finds as shelves, lamps and door knobs.", mush_all: "All mushrooms →",
+      mush_title: "Mushroom Forest", mush_sub: "Fly agarics, morels and other forest-inspired shelves, lamps, hooks and doorknobs.", mush_all: "All mushrooms →",
       goth_title: "Gothic Cathedral", goth_sub: "Pointed arches, skulls and shadows. Shelves, bookends and sculptures for a dark room.", goth_all: "All gothic products →",
     },
   };
@@ -134,20 +134,30 @@
       var counts = {}; d.products.forEach(function (p) { counts[p.cat] = (counts[p.cat] || 0) + 1; });
       document.getElementById("cats").innerHTML = CATS.filter(function (c) { return counts[c] && c !== "seened" && c !== "gooti"; }).map(function (c) {
         var f = by[d.featured[c]] || d.products.filter(function (p) { return p.cat === c; })[0];
+        if (!f) return "";
         return '<a class="cat" href="tooted.html?cat=' + c + '"><img src="' + esc(img(f.imgs[0], 600)) + '" alt="" loading="lazy">' +
           '<div class="t"><h3>' + esc(t("c_" + c)) + "</h3><small>" + counts[c] + " " + esc(t("shown")) + "</small></div></a>";
       }).join("");
       function six(cat, pref) {
+        var lim = 4;
         var out = pref.map(function (i) { return by[i]; }).filter(Boolean);
-        d.products.forEach(function (p) { if (out.length < 6 && p.cat === cat && out.indexOf(p) < 0) out.push(p); });
-        return out.slice(0, 6).map(card).join("");
+        d.products.forEach(function (p) { if (out.length < lim && p.cat === cat && out.indexOf(p) < 0) out.push(p); });
+        return out.slice(0, lim).map(card).join("");
       }
-      document.getElementById("mush").innerHTML = six("seened", ["l5oop9leuao", "s21dq1nsq1", "nn3vqgbf6ms", "p5jvoh4qu3", "clvbvafeqi", "3hm56e0682"]);
-      document.getElementById("goth").innerHTML = six("gooti", ["5d5cv6cm2k8", "e7koj9jkgso", "91ucn8vokk8", "9p388tjpsk", "ntori6ombag", "8r98ao6mr0o"]);
+      document.getElementById("mush").innerHTML = six("seened", ["l87gjnk7mog", "l5oop9leuao", "s21dq1nsq1", "nn3vqgbf6ms"]);
+      document.getElementById("goth").innerHTML = six("gooti", ["5d5cv6cm2k8", "e7koj9jkgso", "91ucn8vokk8", "9p388tjpsk"]);
+      var ha = document.getElementById("hero-art");
+      if (ha) {
+        var fc = d.featured || {};
+        var first = function (c) { return by[fc[c]] || d.products.filter(function (p) { return p.cat === c; })[0]; };
+        ha.innerHTML = ["seened", "gooti", "lohed"].map(first).filter(Boolean).map(function (p) {
+          return '<a class="ph" href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="' + esc(p.title) + '"><img src="' + esc(img(p.imgs[0], 600)) + '" alt="' + esc(p.title) + '" loading="eager" decoding="async"></a>';
+        }).join("");
+      }
       var cb = document.getElementById("contact-btn");
       if (cb) { cb.href = mail("3D-print: oma mudel", "Tere! Mul on mudel, mida sooviksin printida.\n\nMudel (fail/link):\nSuurus:\nVärv:\nKogus:\n"); cb.textContent = contactLabel(); if (!S.email) { cb.target = "_blank"; cb.rel = "noopener"; } }
       var inv = document.getElementById("invoice-link");
-      if (inv) inv.href = mail("Arve soov", "Tere! Soovin otse arvet.\n");
+      if (inv) { inv.href = mail("Arve soov", "Tere! Soovin otse arvet.\n"); inv.setAttribute("aria-label", t("ask")); }
     }
     window.__rerender = render; render();
   }
