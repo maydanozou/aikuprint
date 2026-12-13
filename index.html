@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AikuPrint – 3D-prinditud seened, gooti dekoor ja palju muud</title>
+<meta name="description" content="3D-prinditud riiulid, lambid, raamatutoed ja skulptuurid: kärbseseened, gooti stiil, draakonid. Osta Yagast või saada oma mudel printimiseks.">
+<meta property="og:title" content="AikuPrint">
+<meta property="og:description" content="3D-prinditud seened, gooti dekoor ja palju muud. Tehtud tellimusel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Fraunces:wght@800&family=Inter:wght@400;500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js"></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="home">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">Aiku<span>Print</span></a>
+    <nav>
+      <a href="tooted.html" data-i18n="nav_shop">Tooted</a>
+      <a href="#oma-mudel" class="hide-sm" data-i18n="nav_custom">Oma mudel</a>
+      <a href="#info" class="hide-sm" data-i18n="nav_info">Info</a>
+      <button class="lang" id="lang" type="button" aria-label="Language">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="duo" aria-label="Seened ja Gooti">
+    <div class="half theme-mush" id="seened">
+      <div class="in">
+        <div class="label">
+          <h2 data-i18n="c_seened">Seened</h2>
+          <p data-i18n="mush_sub">Kärbseseened, mürklid ja teised metsakostid riiulil, lambina ja uksenupuna.</p>
+        </div>
+        <div class="grid" id="mush"></div>
+        <div class="band-cta"><a class="btn ghost" href="tooted.html?cat=seened" data-i18n="mush_all">Kõik seened →</a></div>
+      </div>
+    </div>
+    <div class="half theme-goth" id="gooti">
+      <div class="in">
+        <div class="head">
+          <h2 class="goth-title" data-i18n="c_gooti">Gooti</h2>
+          <div class="orn" aria-hidden="true">✠ ✠ ✠</div>
+          <p data-i18n="goth_sub">Teravkaared, pealuud ja varjud. Riiulid, raamatutoed ja skulptuurid pimedaks tuppa.</p>
+        </div>
+        <div class="grid" id="goth"></div>
+        <div class="band-cta"><a class="btn ghost" href="tooted.html?cat=gooti" data-i18n="goth_all">Kõik gooti tooted →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2 data-i18n="cats_title">Veel tooteid</h2>
+          <p data-i18n="cats_sub">Kõik tooted ostad Yagast, nagu ikka.</p>
+        </div>
+        <a class="btn ghost sm" href="tooted.html" data-i18n="featured_all">Kõik tooted →</a>
+      </div>
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
+
+  <section id="oma-mudel">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow" data-i18n="custom_eyebrow">Oma mudel</div>
+        <h2 data-i18n="custom_title">Sul on oma 3D-mudel? Prindime selle sulle.</h2>
+        <p class="muted" style="margin:14px 0 0;max-width:34em" data-i18n="custom_lead">Saada meile oma mudel e-postiga ja anname teada hinna ja valmimisaja.</p>
+        <ol class="steps">
+          <li><div><b data-i18n="step1">Saada fail</b><span data-i18n="step1d">STL või 3MF e-postiga, lisa soovitud suurus, värv ja kogus.</span></div></li>
+          <li><div><b data-i18n="step2">Saad pakkumise</b><span data-i18n="step2d">Vastame hinna ja valmimisajaga.</span></div></li>
+          <li><div><b data-i18n="step3">Prindime ja saadame</b><span data-i18n="step3d">Valmis töö läheb pakiautomaati või saad ise järele tulla.</span></div></li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3 data-i18n="custom_box">Mida meile saata</h3>
+        <ul>
+          <li data-i18n="custom_li1">Mudel (STL / 3MF) või link, kust selle leiab</li>
+          <li data-i18n="custom_li2">Soovitud suurus ja värv</li>
+          <li data-i18n="custom_li3">Mitu tükki vaja on</li>
+        </ul>
+        <a class="btn primary" id="contact-btn" href="#">Kirjuta meile</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="info">
+    <div class="wrap">
+      <div class="info">
+        <div class="i"><h3 data-i18n="info1">Tehtud tellimusel</h3><p data-i18n="info1d">Enamik esemeid prinditakse pärast tellimist. Anna ostul või sõnumis teada, millises värvis soovid.</p></div>
+        <div class="i"><h3 data-i18n="info2">Osta Yagast</h3><p data-i18n="info2d">Iga toode viib otse Yaga kuulutusele. Maksa pangalingi või kaardiga.</p></div>
+        <div class="i"><h3 data-i18n="info3">Soovid otse arvet?</h3><p><span data-i18n="info3d">Kirjuta meile, saadame arve ilma Yaga vahendustasuta.</span> <a id="invoice-link" href="#" target="_blank" rel="noopener">→</a></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span data-site-name>AikuPrint</span> · Maydanoz OÜ · <a data-mail href="#"></a> · <a data-tel href="#"></a></div>
+    <div><a data-yaga href="#" target="_blank" rel="noopener" data-i18n="foot_yaga">Meie Yaga pood</a> · <a data-app href="#" target="_blank" rel="noopener" data-i18n="foot_app">Kodumasinad: AikuHome</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tooted – AikuPrint</title>
+<meta name="description" content="3D-prinditud seened, gooti riiulid, raamatutoed, draakonid ja kingitused. Osta Yagast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js"></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body data-page="shop">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">Aiku<span>Home</span> 3D</a>
+    <nav>
+      <a href="tooted.html" class="on" data-i18n="nav_shop">Tooted</a>
+      <a href="./#oma-mudel" class="hide-sm" data-i18n="nav_custom">Oma mudel</a>
+      <a href="./#info" class="hide-sm" data-i18n="nav_info">Info</a>
+      <button class="lang" id="lang" type="button" aria-label="Language">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap shop-head">
+    <h1 id="shoptitle" style="font-size:clamp(2.2rem,5vw,3.4rem)">Kõik tooted</h1>
+    <p class="muted" style="margin:8px 0 0" data-i18n="shop_sub">Vali kategooria või otsi nime järgi.</p>
+  </div>
+
+  <div class="filters">
+    <div class="wrap">
+      <div class="chips" id="catchips"></div>
+      <div class="chips" id="typechips" style="margin-top:8px"></div>
+      <div class="tools">
+        <input id="q" type="search" data-i18n-ph="search_ph" placeholder="Otsi…" autocomplete="off">
+        <select id="sort" aria-label="Sort">
+          <option value="" data-i18n="sort_def">Soovitatud</option>
+          <option value="asc" data-i18n="sort_asc">Hind: odavamad enne</option>
+          <option value="desc" data-i18n="sort_desc">Hind: kallimad enne</option>
+        </select>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-top:26px;padding-bottom:70px">
+    <div class="grid" id="list"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span data-site-name>AikuPrint</span> · Maydanoz OÜ · <a data-mail href="#"></a> · <a data-tel href="#"></a></div>
+    <div><a data-yaga href="#" target="_blank" rel="noopener" data-i18n="foot_yaga">Meie Yaga pood</a> · <a data-app href="#" target="_blank" rel="noopener" data-i18n="foot_app">Kodumasinad: AikuHome</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
