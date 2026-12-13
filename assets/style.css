@@ -166,9 +166,7 @@ footer a{color:var(--text)}
 /* split landing: Seened | Gooti */
 .duo{display:grid;grid-template-columns:1fr 1fr;padding:0;border:0}
 .duo .half{padding:56px 0 64px}
-.duo .half .in{max-width:590px;margin:0 auto;padding:0 20px}
-.duo .half:first-child .in{margin-right:0}
-.duo .half:last-child .in{margin-left:0}
+.duo .half .in{max-width:680px;margin:0 auto;padding:0 28px}
 .duo .grid{grid-template-columns:repeat(2,1fr);gap:16px}
 .duo .theme-mush .label{display:block;text-align:center;margin-bottom:30px}
 .duo .theme-goth .head{margin-bottom:30px}
